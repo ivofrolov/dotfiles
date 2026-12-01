@@ -11,3 +11,7 @@ set -x LESS '-iRF'
 if status is-interactive
     command -q direnv; and direnv hook fish | source
 end
+
+if test -n "$INSIDE_EMACS"
+    set -x EDITOR "emacsclient -q"
+end
