@@ -532,13 +532,18 @@
 
 (use-package c-ts-mode
   :defer
+  :preface
+  (defun my-c-ts-base-mode-locals ()
+    (c-ts-mode-toggle-comment-style -1))
+  :hook
+  (c-ts-base-mode . my-c-ts-base-mode-locals)
   :config
   (use-package my-reformatter)
-  :bind (:map c-ts-base-mode-map
-              ("C-c C-f" . astyle-format-buffer))
   :custom
   (c-ts-mode-indent-offset 4)
   (c-ts-mode-indent-style 'k&r)
+  :bind (:map c-ts-base-mode-map
+              ("C-c C-f" . astyle-format-buffer))
   :mode
   ("\\.ino\\'" . c++-ts-mode)
   ("\\.inl\\'" . c++-ts-mode))
@@ -881,6 +886,8 @@
       (if (and (equal found "LSP identifier at point") thing)
           (substring-no-properties thing)
         found)))
+  (add-to-list 'eglot-server-programs
+               `((c-mode c-ts-mode c++-mode c++-ts-mode objc-mode) . ("clangd" "--query-driver=**")))
   :custom
   (eglot-code-action-indications '(eldoc-hint))
   (eglot-ignored-server-capabilities '(:documentHighlightProvider
